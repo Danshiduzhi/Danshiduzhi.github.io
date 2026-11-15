@@ -17,7 +17,11 @@
     66, 79, 72, 0, 176, 173, 160, 76, 75, 168, 84, 0, 214, 338, 417, 95, 233,
     71, 61, 89, 86, 90, 161, 72, 82, 0, 76, 72, 278, 91, 81, 89, 112, 69, 98
   ];
-  const latestSnapshot = { date: Date.UTC(2026, 9, 16), orders: 121, profit: 10766 };
+  const snapshots = [
+    { date: Date.UTC(2026, 9, 16), orders: 121, profit: 10766 },
+    { date: Date.UTC(2026, 10, 15), orders: 123, profit: 13022 }
+  ];
+  const latestSnapshot = snapshots[snapshots.length - 1];
 
   const ordersChart = document.querySelector("#orders-chart");
   const profitChart = document.querySelector("#revenue-chart");
@@ -80,14 +84,15 @@
   }
 
   // The new snapshot is an aggregate, not invented daily activity after October 2.
-  const dates = [...ordersDaily.map((_, index) => chartStartDate + index * day), latestSnapshot.date];
-  const orderTotals = [...cumulative(ordersDaily), latestSnapshot.orders];
-  const profitTotals = [...cumulative(profitDaily), latestSnapshot.profit];
+  const dates = [...ordersDaily.map((_, index) => chartStartDate + index * day), ...snapshots.map((snapshot) => snapshot.date)];
+  const orderTotals = [...cumulative(ordersDaily), ...snapshots.map((snapshot) => snapshot.orders)];
+  const profitTotals = [...cumulative(profitDaily), ...snapshots.map((snapshot) => snapshot.profit)];
 
   function getStartOffset() {
     if (chartRange === "full") return 0;
     const cutoff = latestSnapshot.date - (recentDays - 1) * day;
-    return Math.max(0, dates.findIndex((date) => date >= cutoff));
+    // Include the previous known total as context, without inventing daily data.
+    return Math.max(0, dates.findIndex((date) => date >= cutoff) - 1);
   }
 
   function axisFor(values, currency) {
@@ -146,7 +151,8 @@
       }, formatDate(timestamp)));
     }
 
-    const history = values.slice(0, -1);
+    const historyEnd = Math.max(0, Math.min(values.length - 1, ordersDaily.length - 1 - startOffset));
+    const history = values.slice(0, historyEnd + 1);
     const lastHistoryIndex = history.length - 1;
     const path = history.map((value, index) => `${index === 0 ? "M" : "L"}${x(index).toFixed(2)},${y(value).toFixed(2)}`).join(" ");
     const area = node("path", {
@@ -155,9 +161,18 @@
     const line = node("path", { class: "chart-line", d: path, stroke: color });
     const update = node("path", {
       class: "chart-update-line", stroke: color,
-      d: `M${x(lastHistoryIndex)},${y(history[lastHistoryIndex])} L${x(lastIndex)},${y(values[lastIndex])}`
+      d: values.slice(historyEnd).map((value, index) => `${index === 0 ? "M" : "L"}${x(historyEnd + index)},${y(value)}`).join(" ")
     });
     fragment.append(area, line, update);
+    snapshots.forEach((snapshot) => {
+      const pointIndex = dates.indexOf(snapshot.date) - startOffset;
+      if (pointIndex < 0 || pointIndex === lastIndex) return;
+      const point = node("circle", {
+        class: "chart-point", cx: x(pointIndex), cy: y(values[pointIndex]), r: 3.5, fill: color
+      });
+      point.append(node("title", {}, `${formatDate(snapshot.date)} · ${currency ? "¥" : ""}${values[pointIndex].toLocaleString("en-US")}${currency ? "" : "+ 单"}`));
+      fragment.append(point);
+    });
     fragment.append(node("circle", {
       class: "chart-final-point", cx: x(lastIndex), cy: y(values[lastIndex]), r: 4, fill: color
     }));
@@ -166,7 +181,7 @@
     }, finalLabel));
 
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    svg.setAttribute("aria-label", `${formatDate(firstDate)} 至 ${formatDate(latestSnapshot.date)}累计${currency ? "净利润" : "成交订单"}趋势示意，总计 ${finalLabel}，10月2日后为累计更新，非逐日账本`);
+    svg.setAttribute("aria-label", `${formatDate(firstDate)} 至 ${formatDate(latestSnapshot.date)}累计${currency ? "净收入" : "成交订单"}趋势示意，总计 ${finalLabel}，10月2日后为累计更新，非逐日账本`);
     svg.replaceChildren(fragment);
 
     if (animate && lineObserver && !reduceMotion.matches) {
@@ -186,15 +201,15 @@
   function renderAll(animate = false) {
     lineObserver?.disconnect();
     const common = { animate };
-    renderChart({ ...common, svg: ordersChart, totals: orderTotals, color: "#9bd8cb", gradientId: "orders-area-gradient", finalLabel: `${latestSnapshot.orders.toLocaleString("en-US")}+ 单` });
-    renderChart({ ...common, svg: profitChart, totals: profitTotals, color: "#d5bb80", gradientId: "profit-area-gradient", finalLabel: `¥${latestSnapshot.profit.toLocaleString("en-US")}+`, currency: true });
+    renderChart({ ...common, svg: ordersChart, totals: orderTotals, color: "#c9b48b", gradientId: "orders-area-gradient", finalLabel: `${latestSnapshot.orders.toLocaleString("en-US")}+ 单` });
+    renderChart({ ...common, svg: profitChart, totals: profitTotals, color: "#a9bcb0", gradientId: "profit-area-gradient", finalLabel: `¥${latestSnapshot.profit.toLocaleString("en-US")}`, currency: true });
     const isFull = chartRange === "full";
     chartsContainer.dataset.range = chartRange;
     expandButton?.setAttribute("aria-expanded", String(isFull));
     const buttonLabel = expandButton?.querySelector("[data-range-label]");
     if (buttonLabel) buttonLabel.textContent = isFull ? "收起完整统计" : "查看完整统计";
     if (rangeLabel) {
-      rangeLabel.textContent = `${isFull ? "完整趋势" : "近期趋势"} · ${formatDate(dates[getStartOffset()])} — ${formatDate(latestSnapshot.date)}`;
+      rangeLabel.textContent = `${isFull ? "完整趋势" : "近期更新"} · ${formatDate(dates[getStartOffset()])} — ${formatDate(latestSnapshot.date)}`;
     }
     widthSignature = getWidthSignature();
   }
