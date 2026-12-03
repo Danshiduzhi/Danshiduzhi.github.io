@@ -74,7 +74,7 @@ html:lang(en) .hero h1 span { margin-top: 13px; font-size: clamp(1.65rem, 3.4vw,
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .hero-actions .hero-link { display: inline-flex; align-items: center; min-height: 47px; padding: 8px 12px; text-underline-offset: 5px; font-size: .875rem; }
 .hero-link:hover { color: var(--accent); text-decoration: underline; }
-.button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; padding: 10px 19px; border: 1px solid transparent; border-radius: 3px; text-align: center; font-size: .875rem; line-height: 1.35; font-weight: 650; transition: background 180ms, border-color 180ms, color 180ms; }
+.button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; padding: 10px 19px; border: 1px solid transparent; border-radius: 3px; text-align: center; font-size: .875rem; line-height: 1.35; font-weight: 650; transition: background 180ms, border-color 180ms, color 180ms, transform 180ms var(--ease); }
 .button:hover { border-color: var(--accent); }
 .button:active { transform: translateY(0) scale(.98); }
 .button-primary { color: var(--ink); border-color: #91a7a5; background: #172121aa; }
@@ -255,6 +255,62 @@ html:lang(zh) :is(.section-intro h2, .contact-section h2, .event-copy h3, .featu
 .orders-section:not(.charts-ready) :is(.orders-toolbar, .orders-charts),
 html:not(.js) .copy-button, html:not(.js) #copy-booking { display: none; }
 
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: page-out 160ms ease-in both; }
+  ::view-transition-new(root) { animation: page-in 260ms var(--ease) both; }
+
+  .language-leaving main { opacity: .52; transition: opacity 135ms ease-in; }
+  .page-intro .hero-copy > * { animation: rise-in 520ms var(--ease) backwards; }
+  .page-intro .hero-copy h1 { animation-delay: 45ms; }
+  .page-intro .hero-lead { animation-delay: 92ms; }
+  .page-intro .hero-description { animation-delay: 135ms; }
+  .page-intro .hero-actions { animation-delay: 178ms; }
+  .page-intro .hero-frame img { animation: image-settle 820ms var(--ease) backwards; }
+
+  .is-entering.section-intro,
+  .is-entering.feature-copy,
+  .is-entering .event-copy,
+  .is-entering .scene-copy { animation: rise-in 500ms var(--ease) backwards; }
+  .is-entering .scene-media img { animation: image-settle 780ms var(--ease) backwards; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .photo > a img { transition: transform 370ms var(--ease); }
+    .photo > a:hover img { transform: scale(1.028); }
+    .photo > a:hover .photo-enlarge { transform: scale(1.08); }
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .photo-dialog {
+      opacity: 0;
+      transform: translateY(10px) scale(.985);
+      transition: opacity 200ms ease, transform 220ms var(--ease), display 220ms, overlay 220ms;
+      transition-behavior: allow-discrete;
+    }
+    .photo-dialog::backdrop {
+      opacity: 0;
+      transition: opacity 200ms ease, display 220ms, overlay 220ms;
+      transition-behavior: allow-discrete;
+    }
+    .photo-dialog[open] { opacity: 1; transform: none; }
+    .photo-dialog[open]::backdrop { opacity: 1; }
+    @starting-style {
+      .photo-dialog[open] { opacity: 0; transform: translateY(10px) scale(.985); }
+      .photo-dialog[open]::backdrop { opacity: 0; }
+    }
+  }
+
+  @keyframes rise-in {
+    from { opacity: .46; transform: translateY(13px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes image-settle {
+    from { opacity: .68; transform: scale(1.036); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; } }
+}
+
 @media (max-width: 1060px) {
   .container { width: calc(100% - 72px); }
   .project-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -264,7 +320,7 @@ html:not(.js) .copy-button, html:not(.js) #copy-booking { display: none; }
   .container { width: calc(100% - 48px); }
   .header-inner { min-height: 66px; }
   .js .menu-toggle { display: grid; }
-  .js .site-nav { position: absolute; top: 100%; inset-inline: 0; display: grid; gap: 0; padding: 7px 24px 15px; background: var(--background); border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity 180ms, visibility 180ms, transform 180ms var(--ease); }
+  .js .site-nav { position: absolute; top: 100%; inset-inline: 0; display: grid; gap: 0; padding: 7px 24px 15px; background: var(--background); border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transform: translateY(-9px); transition: opacity 210ms ease, visibility 210ms, transform 230ms var(--ease); }
   .js .site-nav.is-open { visibility: visible; opacity: 1; transform: none; }
   .js .site-nav a { padding: 11px 8px; border-bottom: 1px solid var(--line); min-width: min(300px, 80vw); }
   .js .site-nav a::after { display: none; }

@@ -3,31 +3,105 @@
 
   const root = document.documentElement;
   const english = root.lang.startsWith("en");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const localPreview = location.protocol === "file:";
   root.classList.add("js");
+
+  if (!localPreview && typeof document.startViewTransition === "function") {
+    const optIn = document.createElement("style");
+    optIn.textContent = "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }";
+    document.head.append(optIn);
+    // The browser can skip a transition during a rapid navigation or a preference change.
+    window.addEventListener("pageswap", (event) => event.viewTransition?.ready.catch(() => {}));
+    window.addEventListener("pagereveal", (event) => {
+      if (!event.viewTransition) return;
+      event.viewTransition.ready.catch(() => {});
+      root.classList.remove("page-intro");
+    });
+  }
 
   // Use real page links so switching languages also works without JavaScript.
   const languageLinks = [...document.querySelectorAll(".language-switch a[data-language-link]")];
+  const header = document.querySelector(".site-header");
+  const languageSections = [...document.querySelectorAll("main > section[id], #huaikathon, #tim-project, #aerospace, #process, #faq")];
+
+  function visibleSection() {
+    const line = (header?.getBoundingClientRect().bottom || 0) + Math.min(96, window.innerHeight * .12);
+    return languageSections.reduce((active, section) => {
+      const { top, bottom } = section.getBoundingClientRect();
+      return top <= line && bottom > line ? section : active;
+    }, null);
+  }
+
+  function languageDestination(link, hash) {
+    const destination = new URL(link.href);
+    destination.hash = hash;
+    return destination;
+  }
+
   function keepLanguageAnchor() {
     const hash = window.location.hash;
-    const id = hash.slice(1);
+    const validHash = document.getElementById(hash.slice(1)) ? hash : "";
     languageLinks.forEach((link) => {
-      const destination = new URL(link.href);
-      destination.hash = id && document.getElementById(id) ? hash : "";
-      link.href = destination.href;
+      link.href = languageDestination(link, validHash).href;
     });
   }
+
   keepLanguageAnchor();
   window.addEventListener("hashchange", keepLanguageAnchor);
-  languageLinks.forEach((link) => link.addEventListener("click", keepLanguageAnchor));
+  let languageLeaving = false;
+  languageLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const section = document.getElementById(location.hash.slice(1)) || visibleSection();
+      const hash = section && section.id !== "top" ? section.id : "";
+      const destination = languageDestination(link, hash);
+      link.href = destination.href;
+      if (!localPreview || reducedMotion.matches) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (languageLeaving) return;
+      languageLeaving = true;
+      root.classList.add("language-leaving");
+      window.setTimeout(() => location.assign(destination.href), 140);
+    });
+  });
+  window.addEventListener("pageshow", () => {
+    languageLeaving = false;
+    root.classList.remove("language-leaving");
+  });
+
+  if (!reducedMotion.matches) {
+    if (!location.hash || location.hash === "#top") root.classList.add("page-intro");
+    if ("IntersectionObserver" in window) {
+      const enter = new IntersectionObserver((entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.add("is-entering");
+          enter.unobserve(target);
+        }
+      }, { threshold: .18 });
+      document.querySelectorAll(".section-intro, .event-story, .project-scene, .feature-copy, #aerospace")
+        .forEach((section) => enter.observe(section));
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) {
+          enter.disconnect();
+          root.classList.remove("page-intro");
+          document.querySelectorAll(".is-entering").forEach((element) => element.classList.remove("is-entering"));
+        }
+      });
+    }
+  }
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.getElementById("site-nav");
   if (menuButton && nav) {
+    const menuIcon = menuButton.querySelector("use");
     function setMenu(open) {
       const label = english ? (open ? "Close navigation" : "Open navigation") : (open ? "关闭导航" : "打开导航");
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", label);
       nav.classList.toggle("is-open", open);
+      menuIcon?.setAttribute("href", open ? "#x" : "#menu");
     }
 
     menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
@@ -79,10 +153,14 @@
     let photos = [];
     let index = 0;
     let opener;
+    let photoAnimation;
+    let currentPhoto = 0;
 
-    function renderPhoto() {
+    function renderPhoto(animate = false) {
       const photo = photos[index];
       const alt = photo.querySelector("img")?.alt ?? "";
+      const revision = ++currentPhoto;
+      photoAnimation?.cancel();
       photoImage.alt = alt;
       photoImage.src = photo.href;
       const description = photo.closest("figure")?.querySelector("figcaption")?.textContent.trim();
@@ -90,13 +168,21 @@
       count.textContent = english ? `Photo ${index + 1} / ${photos.length}` : `照片 ${index + 1} / ${photos.length}`;
       previousPhoto.hidden = nextPhoto.hidden = photos.length < 2;
       previousPhoto.disabled = nextPhoto.disabled = photos.length < 2;
-
+      if (animate && !reducedMotion.matches && typeof photoImage.animate === "function") {
+        photoImage.decode().then(() => {
+          if (!dialog.open || revision !== currentPhoto || reducedMotion.matches) return;
+          photoAnimation = photoImage.animate(
+            [{ opacity: .58, transform: "scale(.99)" }, { opacity: 1, transform: "none" }],
+            { duration: 220, easing: "ease-out" },
+          );
+        }).catch(() => {});
+      }
     }
 
     function stepPhoto(direction) {
       if (photos.length < 2) return;
       index = (index + direction + photos.length) % photos.length;
-      renderPhoto();
+      renderPhoto(true);
     }
 
     document.querySelectorAll("a[data-photo]").forEach((link) => {
@@ -126,7 +212,11 @@
       if (target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
+      photoAnimation?.cancel();
       opener?.focus({ preventScroll: true });
+    });
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) photoAnimation?.cancel();
     });
   }
 
