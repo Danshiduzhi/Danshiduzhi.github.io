@@ -29,38 +29,21 @@
   const chartsContainer = document.querySelector("#orders-charts");
   const rangeLabel = document.querySelector("#orders-range-label");
   if (!ordersChart || !profitChart || !chartsContainer) return;
+  chartsContainer.closest("[data-chart-script]")?.classList.add("charts-ready");
 
+  const isEnglish = /^en(?:-|$)/i.test(document.documentElement.lang);
+  const englishDate = new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "numeric", timeZone: "UTC"
+  });
+  const numbers = new Intl.NumberFormat(isEnglish ? "en-US" : "zh-CN");
   const recentDays = 30;
   const chartStartDate = Date.UTC(2026, 5, 13);
   const day = 86400000;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const compactViewport = window.matchMedia("(max-width: 600px)");
   const namespace = "http://www.w3.org/2000/svg";
   let chartRange = "recent";
   let resizeFrame = 0;
   let widthSignature = "";
-
-  const lineObserver = "IntersectionObserver" in window
-    ? new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const line = entry.target.querySelector(".chart-line");
-        const area = entry.target.querySelector(".chart-area");
-        const update = entry.target.querySelector(".chart-update-line");
-        if (line && area) {
-          line.style.transition = "stroke-dashoffset 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)";
-          line.style.strokeDashoffset = "0";
-          area.style.transition = "opacity 650ms ease 150ms";
-          area.style.opacity = "1";
-          if (update) {
-            update.style.transition = "opacity 650ms ease 200ms";
-            update.style.opacity = "1";
-          }
-        }
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.2 })
-    : null;
 
   function node(tagName, attributes = {}, text) {
     const element = document.createElementNS(namespace, tagName);
@@ -70,6 +53,7 @@
   }
 
   function formatDate(timestamp) {
+    if (isEnglish) return englishDate.format(timestamp);
     const date = new Date(timestamp);
     return `${String(date.getUTCMonth() + 1).padStart(2, "0")}.${String(date.getUTCDate()).padStart(2, "0")}`;
   }
@@ -108,7 +92,7 @@
     return { min, max, ticks };
   }
 
-  function renderChart({ svg, totals, color, gradientId, finalLabel, currency = false, animate = false }) {
+  function renderChart({ svg, totals, color, gradientId, finalLabel, currency = false }) {
     const startOffset = getStartOffset();
     // Slice cumulative values so the recent view never implies a reset to zero.
     const values = totals.slice(startOffset);
@@ -171,36 +155,43 @@
       class: "chart-final-label", x: x(lastIndex) - 8, y: y(values[lastIndex]) - 13, "text-anchor": "end"
     }, finalLabel));
 
+    const start = formatDate(firstDate);
+    const end = formatDate(latestSnapshot.date);
+    const description = isEnglish
+      ? `Illustrative cumulative ${currency ? "net profit" : "orders"}, ${start} to ${end}. Latest total: ${finalLabel}. After October 2, only aggregate updates are shown.`
+      : `${start} 至 ${end}累计${currency ? "净利润" : "成交订单"}趋势示意，总计 ${finalLabel}，10月2日后为累计更新，非逐日账本`;
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    svg.setAttribute("aria-label", `${formatDate(firstDate)} 至 ${formatDate(latestSnapshot.date)}累计${currency ? "净利润" : "成交订单"}趋势示意，总计 ${finalLabel}，10月2日后为累计更新，非逐日账本`);
+    svg.setAttribute("aria-label", description);
     svg.replaceChildren(fragment);
-
-    if (animate && lineObserver && !reduceMotion.matches) {
-      const length = line.getTotalLength();
-      line.style.strokeDasharray = String(length);
-      line.style.strokeDashoffset = String(length);
-      area.style.opacity = "0";
-      update.style.opacity = "0";
-      lineObserver.observe(svg);
-    }
   }
 
   function getWidthSignature() {
     return `${ordersChart.clientWidth}:${profitChart.clientWidth}:${compactViewport.matches}`;
   }
 
-  function renderAll(animate = false) {
-    lineObserver?.disconnect();
-    const common = { animate };
-    renderChart({ ...common, svg: ordersChart, totals: orderTotals, color: "#9bd8cb", gradientId: "orders-area-gradient", finalLabel: `${latestSnapshot.orders.toLocaleString("en-US")} 单` });
-    renderChart({ ...common, svg: profitChart, totals: profitTotals, color: "#d5bb80", gradientId: "profit-area-gradient", finalLabel: `¥${latestSnapshot.profit.toLocaleString("en-US")}`, currency: true });
+  function renderAll() {
+    renderChart({
+      svg: ordersChart, totals: orderTotals, color: "#9bd8cb", gradientId: "orders-area-gradient",
+      finalLabel: `${numbers.format(latestSnapshot.orders)} ${isEnglish ? "orders" : "单"}`
+    });
+    renderChart({
+      svg: profitChart, totals: profitTotals, color: "#d5bb80", gradientId: "profit-area-gradient",
+      finalLabel: `¥${numbers.format(latestSnapshot.profit)}`, currency: true
+    });
     const isFull = chartRange === "full";
     chartsContainer.dataset.range = chartRange;
     expandButton?.setAttribute("aria-expanded", String(isFull));
     const buttonLabel = expandButton?.querySelector("[data-range-label]");
-    if (buttonLabel) buttonLabel.textContent = isFull ? "收起完整统计" : "查看完整统计";
+    if (buttonLabel) {
+      const fullLabel = isEnglish ? "Show recent trends" : "收起完整统计";
+      const recentLabel = isEnglish ? "Show full history" : "查看完整统计";
+      buttonLabel.textContent = isFull ? fullLabel : recentLabel;
+    }
     if (rangeLabel) {
-      rangeLabel.textContent = `${isFull ? "完整趋势" : "近期趋势"} · ${formatDate(dates[getStartOffset()])} — ${formatDate(latestSnapshot.date)}`;
+      const fullLabel = isEnglish ? "Full history" : "完整趋势";
+      const recentLabel = isEnglish ? "Recent trends" : "近期趋势";
+      const interval = `${formatDate(dates[getStartOffset()])} — ${formatDate(latestSnapshot.date)}`;
+      rangeLabel.textContent = `${isFull ? fullLabel : recentLabel} · ${interval}`;
     }
     widthSignature = getWidthSignature();
   }
@@ -217,7 +208,6 @@
     chartRange = chartRange === "recent" ? "full" : "recent";
     renderAll();
   });
-  reduceMotion.addEventListener("change", () => renderAll());
   if ("ResizeObserver" in window) {
     const resizeObserver = new ResizeObserver(requestResize);
     resizeObserver.observe(ordersChart.parentElement);
@@ -226,5 +216,5 @@
     window.addEventListener("resize", requestResize, { passive: true });
   }
   compactViewport.addEventListener("change", requestResize);
-  renderAll(true);
+  renderAll();
 })();
