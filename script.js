@@ -23,7 +23,7 @@
   // Use real page links so switching languages also works without JavaScript.
   const languageLinks = [...document.querySelectorAll(".language-switch a[data-language-link]")];
   const header = document.querySelector(".site-header");
-  const languageSections = [...document.querySelectorAll("main > section[id], #huaikathon, #tim-project, #aerospace, #process, #faq")];
+  const languageSections = [...document.querySelectorAll("main > section[id], [data-project], #huaikathon, #jihua-internship, #github-projects, #process, #faq")];
 
   function visibleSection() {
     const line = (header?.getBoundingClientRect().bottom || 0) + Math.min(96, window.innerHeight * .12);
@@ -32,6 +32,73 @@
       return top <= line && bottom > line ? section : active;
     }, null);
   }
+
+  const sectionLinks = [...document.querySelectorAll("[data-section-link]")].map((link) => ({
+    link,
+    section: document.getElementById(link.hash.slice(1)),
+  }));
+  const projectLinks = [...document.querySelectorAll('.work-links a[href^="#"]')];
+  let readingFrame = 0;
+  let previousProgress = "";
+  let previousSection;
+
+  function updateReadingPosition() {
+    readingFrame = 0;
+    const range = root.scrollHeight - window.innerHeight;
+    const progress = Math.max(0, Math.min(1, range > 0 ? window.scrollY / range : 0)).toFixed(4);
+    if (progress !== previousProgress) {
+      root.style.setProperty("--reading-progress", progress);
+      previousProgress = progress;
+    }
+    const active = visibleSection();
+    if (active === previousSection) return;
+    previousSection = active;
+    sectionLinks.forEach(({ link, section }) => {
+      if (active && section?.contains(active)) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    projectLinks.forEach((link) => {
+      if (active?.id === link.hash.slice(1)) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function queueReadingUpdate() {
+    if (!readingFrame) readingFrame = requestAnimationFrame(updateReadingPosition);
+  }
+
+  window.addEventListener("scroll", queueReadingUpdate, { passive: true });
+  window.addEventListener("resize", queueReadingUpdate, { passive: true });
+  document.addEventListener("toggle", queueReadingUpdate, true);
+  document.addEventListener("load", queueReadingUpdate, true);
+  queueReadingUpdate();
+
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  document.querySelectorAll(".hero, .project-scene, .heritage-scene, .aerospace-scene").forEach((scene) => {
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    scene.addEventListener("pointermove", (event) => {
+      if (reducedMotion.matches || !finePointer.matches) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = scene.getBoundingClientRect();
+        const x = (pointerX - bounds.left) / bounds.width - .5;
+        const y = (pointerY - bounds.top) / bounds.height - .5;
+        scene.style.setProperty("--media-x", `${(x * 18).toFixed(2)}px`);
+        scene.style.setProperty("--media-y", `${(y * 12).toFixed(2)}px`);
+      });
+    });
+    scene.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      scene.style.removeProperty("--media-x");
+      scene.style.removeProperty("--media-y");
+    });
+  });
 
   function languageDestination(link, hash) {
     const destination = new URL(link.href);
@@ -80,7 +147,7 @@
           enter.unobserve(target);
         }
       }, { threshold: .18 });
-      document.querySelectorAll(".section-intro, .event-story, .project-scene, .feature-copy, #aerospace")
+      document.querySelectorAll(".section-intro, .belief-statement, .belief-goal, .belief-story, .project-scene, .heritage-scene, .feature-copy, #aerospace, .awards-section-heading, .awards-profile-copy, .award-result, .repository-heading")
         .forEach((section) => enter.observe(section));
       reducedMotion.addEventListener("change", () => {
         if (reducedMotion.matches) {
@@ -96,12 +163,14 @@
   const nav = document.getElementById("site-nav");
   if (menuButton && nav) {
     const menuIcon = menuButton.querySelector("use");
+    const menuLabel = menuButton.querySelector("[data-menu-label]");
     function setMenu(open) {
       const label = english ? (open ? "Close navigation" : "Open navigation") : (open ? "关闭导航" : "打开导航");
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", label);
       nav.classList.toggle("is-open", open);
       menuIcon?.setAttribute("href", open ? "#x" : "#menu");
+      if (menuLabel) menuLabel.textContent = english ? (open ? "Close" : "Menu") : (open ? "关闭" : "菜单");
     }
 
     menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
@@ -155,10 +224,11 @@
     let opener;
     let photoAnimation;
     let currentPhoto = 0;
+    let swipeStart = null;
 
     function renderPhoto(animate = false) {
       const photo = photos[index];
-      const alt = photo.querySelector("img")?.alt ?? "";
+      const alt = photo.dataset.photoAlt || photo.querySelector("img")?.alt || "";
       const revision = ++currentPhoto;
       photoAnimation?.cancel();
       photoImage.alt = alt;
@@ -203,6 +273,19 @@
     closePhoto.addEventListener("click", () => dialog.close());
     previousPhoto.addEventListener("click", () => stepPhoto(-1));
     nextPhoto.addEventListener("click", () => stepPhoto(1));
+    photoImage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch" || !event.isPrimary || photos.length < 2) return;
+      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      photoImage.setPointerCapture(event.pointerId);
+    });
+    photoImage.addEventListener("pointerup", (event) => {
+      if (!swipeStart || swipeStart.id !== event.pointerId) return;
+      const x = event.clientX - swipeStart.x;
+      const y = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.3) stepPhoto(x < 0 ? 1 : -1);
+    });
+    photoImage.addEventListener("pointercancel", () => { swipeStart = null; });
     dialog.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
@@ -212,6 +295,7 @@
       if (target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
+      swipeStart = null;
       photoAnimation?.cancel();
       opener?.focus({ preventScroll: true });
     });
