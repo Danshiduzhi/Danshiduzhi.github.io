@@ -6,6 +6,8 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const localPreview = location.protocol === "file:";
   root.classList.add("js");
+  // Let direct links land instantly before enabling smooth in-page navigation.
+  window.addEventListener("pageshow", () => requestAnimationFrame(() => root.classList.add("ready")));
 
   if (!localPreview && typeof document.startViewTransition === "function") {
     const optIn = document.createElement("style");
@@ -57,8 +59,12 @@
       if (active && section?.contains(active)) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
+    const projectGroup = {
+      "tim-project": "printer-build", heritage: "printer-build",
+      aries: "mechanical", printhead: "mechanical", transcription: "wechat-tools", "github-projects": "wechat-tools"
+    }[active?.id] || active?.id;
     projectLinks.forEach((link) => {
-      if (active?.id === link.hash.slice(1)) link.setAttribute("aria-current", "location");
+      if (projectGroup === link.hash.slice(1)) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
   }
@@ -119,7 +125,10 @@
   let languageLeaving = false;
   languageLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
-      const section = document.getElementById(location.hash.slice(1)) || visibleSection();
+      const anchor = document.getElementById(location.hash.slice(1));
+      const bounds = anchor?.getBoundingClientRect();
+      const section = bounds && bounds.top < innerHeight && bounds.bottom > (header?.offsetHeight || 0)
+        && !anchor.matches("main > section") ? anchor : visibleSection();
       const hash = section && section.id !== "top" ? section.id : "";
       const destination = languageDestination(link, hash);
       link.href = destination.href;
