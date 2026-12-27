@@ -20,8 +20,8 @@
   <meta property="og:url" content="https://danshiduzhi.github.io/en.html">
   <meta property="og:image" content="https://danshiduzhi.github.io/assets/images/huaikathon-work.webp">
   <meta property="og:image:alt" content="David working at his laptop during HuaiKathon">
-  <link rel="stylesheet" href="styles.css?v=4085d1a2d6">
-  <script src="script.js?v=ef262cc067" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4d9eb1628b">
+  <script src="script.js?v=633e487f04" defer></script>
 </head>
 <body>
   <svg hidden aria-hidden="true"><symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="expand" viewBox="0 0 24 24"><path d="m15 15 6 6m0-5v5h-5M9 9 3 3m0 5V3h5M9 15l-6 6m0-5v5h5m7-12 6-6m-5 0h5v5"/></symbol><symbol id="box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v9l9 5 9-5V8ZM3 8l9 5 9-5m-9 5v9M7.5 5.5l9 5"/></symbol><symbol id="cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></symbol><symbol id="workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4M17 13V9a2 2 0 0 0-2-2h-4"/></symbol><symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol></svg>
@@ -63,7 +63,7 @@
           <div class="belief-goal">
             <p class="kicker">What I’m working toward</p>
             <h3>To help humanity reach space.</h3>
-            <p>I want more people to be able to build and test their ideas for space. That’s why I’m investing my time in mechanical design, 3D printing and AI.</p>
+            <p>I want more people to be able to test their ideas for spaceflight. My first step is to shorten the time between a drawing and a prototype. I check the fit in CAD, use AI to help compare calculations, then print the parts and put them together.</p>
             <figure class="goal-photo">
 <img src="assets/images/falcon9-crew7.webp" srcset="assets/images/falcon9-crew7-720.webp 720w, assets/images/falcon9-crew7.webp 1280w" sizes="(max-width: 640px) 94vw, 36vw" width="1280" height="761" loading="lazy" decoding="async" alt="A SpaceX Falcon 9 lifts off at night, illuminating the launch pad and a cloud of exhaust">
 <figcaption>SpaceX Falcon 9, Crew-7 <span aria-hidden="true">/</span> <a href="https://www.nasa.gov/image-detail/amf-nhq202308260025/">NASA / Joel Kowsky</a></figcaption>
@@ -82,7 +82,14 @@
 
     <section id="projects" class="section projects-section" aria-labelledby="projects-title">
       <div class="container work-index">
-        <h2 id="projects-title">Selected work</h2>
+        <div class="work-heading">
+          <h2 id="projects-title">Selected work</h2>
+          <nav class="work-shortcuts" aria-label="Project shortcuts">
+            <a href="#tim-project">OCP exhibit</a>
+            <a href="#beam-demo">Beam demo</a>
+            <a href="#github-projects">GitHub</a>
+          </nav>
+        </div>
         <nav class="work-links" aria-label="Fields of work"><a href="#printhead"><strong>3D printing</strong><span>Print head and printer build</span></a><a href="#aerospace"><strong>Rocket experiments</strong><span>Modeling and flight notes</span></a><a href="#mechanical"><strong>Mechanical design</strong><span>Assemblies and prototypes</span></a><a href="#engineering-ai"><strong>AI &amp; software</strong><span>Engineering, education and automation</span></a></nav>
       </div>
       <article id="printhead" class="prototype" aria-labelledby="printhead-title" data-project>
@@ -147,18 +154,23 @@
           <div class="feature-copy">
             <p class="kicker">Open-source hardware / Self-built</p>
             <h3 id="printer-title">A 3D printer, assembled from parts</h3>
-            <p>I sourced parts for an open-source design, assembled the frame, connected the motors and drivers to an MKS TinyBee board and configured Marlin. Leveling the bed and printing a test piece let me check the mechanics, wiring and firmware together.</p>
-            <p>Once this machine was running, I used test prints to refine its original print head. My second printer was a Bambu Lab A1, which I bought with my own savings.</p>
+            <p>I sourced the parts, built the frame, wired the motors and drivers to an MKS TinyBee board and configured Marlin. Once I’d leveled the bed, I could learn a lot from a single test print.</p>
+            <p>I look for an even first layer and check whether the corners lift. For parts that fit together, I leave clearance for assembly and account for material shrinkage. I also used test prints to adjust this machine’s original print head.</p>
+            <p>I later bought my second printer, a Bambu Lab A1, with my savings.</p>
             <div class="case-links"><a href="#tim-project">Client exhibit</a><a href="#heritage">Heritage samples</a></div>
           </div>
         </article>
         <article id="tim-project" class="feature case-tim" aria-labelledby="tim-title" data-project>
           <div class="feature-media tim-gallery" data-photo-group><figure class="photo hero-project-photo">
-          <a href="assets/images/tim-ocp-exhibition.webp" data-photo aria-label="Enlarge photo: A red scale model on display in the front row of a US OCP exhibition booth">
+          <a id="ocp-photo" href="assets/images/tim-ocp-exhibition.webp" data-photo aria-label="Enlarge photo: A red scale model on display in the front row of a US OCP exhibition booth">
             <img src="assets/images/tim-ocp-exhibition.webp" width="1280" height="720" alt="A red scale model on display in the front row of a US OCP exhibition booth" loading="lazy" decoding="async">
             <span class="photo-enlarge" aria-hidden="true"><svg aria-hidden="true"><use href="#expand"></use></svg><span>Enlarge</span></span>
           </a>
-          <figcaption>Client photo · The red exhibit in the front row is the model I designed and printed</figcaption>
+          <button type="button" class="button button-quiet find-model" aria-controls="ocp-photo" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
+            <span>Find my model</span><span>View full scene</span>
+          </button>
+          <figcaption>Client photo · The red TIM model in the front row at OCP</figcaption>
         </figure><figure class="photo detail-photo">
           <a href="assets/images/tim-model-detail.webp" data-photo aria-label="Enlarge photo: Close-up of the red thermal interface material scale model and its white base">
             <img src="assets/images/tim-model-detail.webp" width="420" height="340" alt="Close-up of the red thermal interface material scale model and its white base" loading="lazy" decoding="async">
@@ -170,7 +182,7 @@
             <p class="kicker">Client commission / TIM display model</p>
             <h3 id="tim-title">My model on display at OCP in the US</h3>
             <p>Thermal interface material (TIM) sits between a chip and its cooler. Once the device is assembled, that layer is hard to see. My client needed something a presenter could point to at a booth.</p>
-            <p>I enlarged the form, modeled it in 3D, made a sample and printed the final piece. The client took the red model to a US OCP exhibition. Zoom in on the front row of the booth photo to spot it.</p>
+            <p>I modeled the layer at a larger scale, made a sample and printed the final piece. My client took it to an OCP exhibition in the US. Look for the red model on a white base in the front row of the booth photo.</p>
           </div>
         </article>
       </div>
@@ -191,9 +203,9 @@
         </div>
         <div class="container heritage-detail">
           <div class="feature-copy">
-            <h4>A photograph shows the pattern. A sample puts it in your hands.</h4>
-            <p>My family and I work with Mosuo craftspeople around Lugu Lake. The traditional forms and craft knowledge come from our local collaborators. I model and print samples so we can discuss proportions and details with the object in hand.</p>
-            <p>In December 2026, I finished slicing three new models. The next step is to print them and check which details survive at a smaller scale.</p>
+            <h4>Which details survive at a smaller scale?</h4>
+            <p>My family and I work with Mosuo craftspeople around Lugu Lake. They explain what an object is used for and how it’s traditionally made. I turn the references into 3D models and print samples. With a sample in hand, we can compare proportions with the original and point to the exact detail to change.</p>
+            <p>In December 2026, I sliced three new models. The preview shows the paths the printer will follow. I still need to print the first samples to find out whether the smaller patterns can be felt by hand.</p>
           </div>
           <figure class="photo heritage-field">
           <a href="assets/images/heritage-field.webp" data-photo aria-label="Enlarge photo: A person in patterned clothing walks under a tree">
@@ -211,12 +223,12 @@
             <h3 id="terrain-title">My home landscape on a print bed.</h3>
           </div>
           <div>
-            <p>I used Copernicus DEM elevation data and ESA WorldCover land cover to model Gemu Mountain and Lugu Lake. Each has a true-scale version and a monochrome print version. In the latter, I lowered the lake surface by 0.36 mm to make the shoreline visible without color.</p>
-            <p>All four models have passed mesh checks and been sliced. In the full-lake slice, the narrowest link to Lige Peninsula measures about 0.48 mm. The first thing I’ll check on the print is whether that strip stays intact.</p>
+            <p>I used Copernicus DEM for elevation and ESA WorldCover to identify water. I made true-scale and monochrome print versions of both Gemu Mountain and Lugu Lake. To trace the shoreline in a single color, I lowered the water surface by 0.36&nbsp;mm. That step marks the shore. The model contains no lakebed depth data.</p>
+            <p>I checked and sliced all four meshes. In the full-lake slice, the narrowest connection to Lige Peninsula is about 0.48&nbsp;mm wide. When I print the first copy, I’ll check whether that strip of land stays intact.</p>
           </div>
           <dl class="map-scale">
-            <div><dt>Gemu Mountain</dt><dd>1∶25,000</dd></div>
-            <div><dt>Lugu Lake</dt><dd>1∶60,000</dd></div>
+            <div><dt>Gemu Mountain</dt><dd>1∶25,000<small>1 cm represents 250 m</small></dd></div>
+            <div><dt>Lugu Lake</dt><dd>1∶60,000<small>1 cm represents 600 m</small></dd></div>
           </dl>
         </article>
       </div>
@@ -244,7 +256,8 @@
           </dl>
           <div class="feature-copy">
             <h4>Could I make sense of my notes a year later?</h4>
-            <p>When I revisit a flight, I compare the footage with the 3D model. I keep my predictions, what I can see in the recording and what still needs testing in separate notes.</p>
+            <p>I put the CAD model, footage and notebook side by side. I write down what I expected, then find the first frame where the flight differed. The video can show me what happened. I keep possible explanations in a separate note until I can test them.</p>
+            <a class="text-link" href="#log-checker">See the log checker I wrote <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -301,7 +314,7 @@
           <div>
             <p class="kicker">Assembly study / Illustrative gear motion</p>
             <h3 id="planetary-title">Checking a planetary gear assembly</h3>
-            <p>I sampled 25 positions in the assembly’s motion and checked the parts for overlaps. I found none at those positions. Motion between samples still needs a separate check.</p>
+            <p>Each planet spins on its own axis as it orbits the central sun gear. A still view can miss a collision that only happens during rotation. I calculated 25 positions from the gear motion and checked the assembly at each one. I found no overlaps at those positions. Motion between samples still needs testing.</p>
           </div>
         </article>
         <article id="aries" class="engineering-case" aria-labelledby="aries-title" data-project>
@@ -350,27 +363,67 @@
             <section id="swbridge" aria-labelledby="swbridge-title">
               <p class="kicker">01 / SOLIDWORKS 2025</p>
               <h4 id="swbridge-title">SWBridge desktop console</h4>
-              <p>Before I let a tool edit a CAD model, I want to see which document it will touch and what it will change. I built a desktop console around the open-source SolidworksMCP project. It separates the active document, the modeling request and each proposed edit for review.</p>
+              <p>Before a tool edits a CAD model, I want to know which file it picked and what it plans to change. I built a desktop console around the open-source SolidworksMCP project. It shows the active document, the request and each proposed edit for review before writing.</p>
+              <p>If the result is unclear, I refresh the document state to see whether the edit took effect before deciding to retry.</p>
             </section>
             <section id="gemma" aria-labelledby="gemma-title">
               <p class="kicker">02 / Gemma</p>
               <h4 id="gemma-title">Gemma Workbench 1.1</h4>
-              <p>How much will a simply supported beam bend if I change its cross section? I brought material lookup, cross-section comparisons and report export into one desktop app. Change a dimension and you can compare the results side by side.</p>
-              <p>I’ve seen the model get units and directions wrong. A formula module now calculates the values, and the local model explains the difference. I can check the numbers by hand.</p>
+              <p>How does changing a beam’s cross section affect deflection? I built a desktop workbench to look up materials, save cases and compare up to four cases of the same type side by side. I can export a PDF with the plots and equations.</p>
+              <p>I’ve seen a model get units and directions wrong. A calculation module handles the numbers, and Gemma explains the assumptions and results. In the next example you can try moving the load along the beam.</p>
             </section>
           </div>
+          <figure class="beam-demo" id="beam-demo" data-project aria-labelledby="beam-title">
+            <figcaption>
+              <p class="kicker">Gemma Workbench / Simply supported beam</p>
+              <h4 id="beam-title">Why does the bending moment change?</h4>
+              <p>On a 4&nbsp;m beam, move a 500&nbsp;N point load from 1&nbsp;m away from A to midspan. The supports now share the load equally, yet the peak bending moment rises from 375 to 500&nbsp;N·m.</p>
+              <p>Multiply the reaction at A by the distance to the load. The reaction falls from 375&nbsp;N to 250&nbsp;N while the distance doubles.</p>
+              <small>Static model. Beam weight omitted. Calculated in your browser.</small>
+            </figcaption>
+            <div class="beam-board">
+              <div class="beam-toolbar">
+                <label for="load-x">From A <strong id="beam-x">1.0</strong> m</label>
+                <div class="beam-presets" hidden>
+                  <button type="button" data-x="1" aria-pressed="true">1 m</button>
+                  <button type="button" data-x="2" aria-pressed="false">Midspan</button>
+                </div>
+              </div>
+              <div class="beam-drawing">
+                <div class="beam-line" aria-hidden="true">
+                  <span class="beam-load">500 N<svg viewBox="0 0 48 30"><path d="M24 1v25m-6-6 6 7 6-7"/><path class="beam-grip" d="m10 7-5 5 5 5M38 7l5 5-5 5"/></svg></span>
+                  <svg class="beam-support" viewBox="0 0 32 25"><path d="M16 1 5 17h22ZM2 21h28"/></svg>
+                  <svg class="beam-support" viewBox="0 0 32 25"><path d="M16 1 5 15h22ZM2 23h28"/><circle cx="11" cy="19" r="2"/><circle cx="21" cy="19" r="2"/></svg>
+                </div>
+                <input class="beam-range" type="range" id="load-x" min="0" max="4" step="0.1" value="1" aria-label="Distance from support A to the 500 N load" hidden>
+                <div class="beam-reactions">
+                  <span>A ↑ <b id="reaction-a">375</b> N</span><span>B ↑ <b id="reaction-b">125</b> N</span>
+                </div>
+                <svg class="moment-chart" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="moment-fill" x2="0" y2="1"><stop stop-color="#be9cff" stop-opacity=".52"/><stop offset="1" stop-color="#8654e8" stop-opacity=".06"/></linearGradient></defs>
+                  <path d="M0 82H400M200 2V82" stroke="#766693" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+                  <path id="moment-curve" d="M0 82L100 22L400 82" stroke="#c8aeff" fill="url(#moment-fill)" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="beam-result">
+                <div><span>Peak moment</span><span class="beam-hint" hidden>Drag the pink arrow</span></div>
+                <strong><span id="moment-max">375</span> <small>N·m</small></strong>
+              </div>
+            </div>
+          </figure>
         </article>
         <div class="education-pair">
           <article id="xiyan" class="feature-copy" aria-labelledby="xiyan-title" data-project>
             <p class="kicker">Faculty collaboration / Chemical engineering AI</p>
             <h3 id="xiyan-title">Can Xiyan get the concentration right?</h3>
-            <p>I helped a teacher develop and demonstrate a local model for chemical engineering. Xiyan focuses on analytical chemistry labs. The project explored QLoRA fine-tuning of Qwen3-4B for calibration curves, concentration calculations and error analysis.</p>
-            <p>On eight generated questions, the model got three numerical answers right before fine-tuning and one after. Eight questions can’t establish overall performance, but they showed how a fluent explanation can hide a wrong number. I verify numerical results with a calculation module.</p>
+            <p>I helped a teacher build and demonstrate Xiyan, a local chemical engineering prototype. Could it use a calibration curve to work back to a concentration and explain measurement errors? The QLoRA experiment on Qwen3-4B used 72 training instructions, with another 24 held out.</p>
+            <p>In a separate spot check with eight generated questions, numerical matches fell from three before fine-tuning to one afterward. That’s too small a sample to judge overall performance. It did show me why I need to check the math even when the explanation reads well.</p>
           </article>
           <article id="classroom" class="classroom-note" aria-labelledby="lab-title" data-project>
             <p class="kicker">Teaching software / Classroom management</p>
             <h3 id="lab-title">Classroom lab platform</h3>
-            <p>Students can extract text and formulas from a photo. Teachers review class statistics and export scores. I checked both sign-ins, tool access and Excel export locally with test data. Fourteen screenshots document the classroom workflow.</p>
+            <p>Students scan a question to extract text and equations. Teachers review class statistics and export grades. I signed in as each role locally with test data to check tool access and Excel exports.</p>
+            <p>I also reviewed the documentation for 21 groups of API endpoints. A set of 14 public screenshots follows the classroom workflow from scanning a question to exporting grades.</p>
             <a class="text-link" href="https://github.com/Danshiduzhi/lab-platform-docs/tree/main/docs/screenshots">See all 14 classroom screenshots <span aria-hidden="true">↗</span></a>
           </article>
         </div>
@@ -408,7 +461,7 @@
       <div class="container">
         <article id="log-checker" class="stand-note" aria-labelledby="log-checker-title" data-project>
           <h4 id="log-checker-title">Python tool · Experiment log checker</h4>
-          <p>I put together a Python tool to validate the experiment logs for Cangqiong Zhishang. Across 12 versions, I recorded 118 software tests on sample data.</p>
+          <p>I wrote a Python tool to validate experiment logs for Cangqiong Zhishang. I used sample data to check the software as it changed. Across 12 versions, I recorded 118 software tests.</p>
         </article>
         <article id="visual-work" class="visual-work" aria-labelledby="visual-title" data-project>
           <h3 id="visual-title">3D demonstrations and visual storytelling</h3>
@@ -432,12 +485,12 @@
             </article>
             <article class="repository-row">
               <div><h4>MiniMax H3 on 8 GB of VRAM</h4><p class="repository-name">minimax-h3-8g-deploy</p></div>
-              <p class="repository-description">Notes from running a video model on a laptop GPU, with resumable downloads, file verification and ComfyUI workflows.</p>
+              <p class="repository-description">I deployed MiniMax H3 on a laptop with 8 GB of VRAM. I scripted resumable downloads with length and file integrity checks and documented the ComfyUI workflow.</p>
               <a class="button button-quiet" href="https://github.com/Danshiduzhi/minimax-h3-8g-deploy" aria-label="View repository · MiniMax H3 on 8 GB of VRAM">View repository</a>
             </article>
             <article class="repository-row">
               <div><h4>Rainbow Snake</h4><p class="repository-name">Snake001</p></div>
-              <p class="repository-description">I learned Canvas with AI by building this single-file game for keyboard and touch. I later fixed bugs in pausing, collision detection and repeated restarts.</p>
+              <p class="repository-description">I learned Canvas with AI and built a one-file game for keyboard and touch. After fixing pause, collision and restart bugs, I checked the web version at five viewport sizes and ran 18 consecutive reset and resume tests.</p>
               <a class="button button-quiet" href="https://github.com/Danshiduzhi/Snake001" aria-label="View repository · Rainbow Snake">View repository</a>
             </article>
           </div>
@@ -456,7 +509,7 @@
             <p class="kicker">Team Aries / OPC track second prize</p>
             <h3 id="event-title">HuaiKathon 2026</h3>
             <p class="event-date"><time datetime="2026-11-16">November 16, 2026</time> · Huairou, Beijing</p>
-            <p>My Aries teammates and I brought a smart-glasses prototype for hospital wayfinding and won second prize in the OPC track. I contributed to the clip-on design, assembly visuals and pitch materials.</p>
+            <p>My Aries teammates and I won second prize in the OPC track with our prototype glasses for hospital wayfinding. I helped model the enclosure and clips and prepared exploded views and pitch materials to show the judges how the module fits on the glasses.</p>
             <a class="button button-quiet" href="awards-en.html">Open honors &amp; experience</a>
           </div>
           <div data-photo-group><figure class="photo ">

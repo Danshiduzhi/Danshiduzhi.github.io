@@ -61,7 +61,7 @@
     });
     const projectGroup = {
       "printer-story": "printhead", "printer-build": "printhead", "tim-project": "printhead", heritage: "printhead", terrain: "printhead",
-      "flight-records": "aerospace", planetary: "mechanical", aries: "mechanical", xiyan: "engineering-ai", classroom: "engineering-ai",
+      "flight-records": "aerospace", planetary: "mechanical", aries: "mechanical", "beam-demo": "engineering-ai", xiyan: "engineering-ai", classroom: "engineering-ai",
       "wechat-tools": "engineering-ai", transcription: "engineering-ai", "log-checker": "engineering-ai", "github-projects": "engineering-ai"
     }[active?.id] || active?.id;
     projectLinks.forEach((link) => {
@@ -218,6 +218,56 @@
     } else {
       loadCharts();
     }
+  }
+
+  const finder = document.querySelector(".find-model");
+  if (finder) {
+    const booth = document.getElementById("ocp-photo");
+    finder.hidden = false;
+    finder.addEventListener("click", () => {
+      const focused = booth.classList.toggle("model-focus");
+      finder.setAttribute("aria-pressed", String(focused));
+      if (focused && booth.getBoundingClientRect().top < header.offsetHeight) {
+        booth.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "instant" : "smooth" });
+      }
+    });
+  }
+
+  const demo = document.getElementById("beam-demo");
+  if (demo) {
+    const range = demo.querySelector("#load-x");
+    const presets = demo.querySelectorAll("button[data-x]");
+    const position = demo.querySelector("#beam-x");
+    const left = demo.querySelector("#reaction-a");
+    const right = demo.querySelector("#reaction-b");
+    const peak = demo.querySelector("#moment-max");
+    const curve = demo.querySelector("#moment-curve");
+
+    // Simply supported 4 m span, one 500 N point load. The diagram uses 80 px for 500 N·m.
+    function solveBeam() {
+      const x = range.valueAsNumber;
+      const b = 500 * x / 4;
+      const a = 500 - b;
+      const moment = Number((a * x).toFixed(2));
+      position.textContent = x.toFixed(1);
+      left.textContent = a;
+      right.textContent = b;
+      peak.textContent = moment;
+      demo.style.setProperty("--point", x * 25 + "%");
+      curve.setAttribute("d", `M0 82L${x * 100} ${82 - moment * .16}L400 82`);
+      range.setAttribute("aria-valuetext", english
+        ? `${x} m from A. Reactions A ${a} N, B ${b} N. Peak bending moment ${moment} N·m.`
+        : `距 A 端 ${x} 米，支反力 A 端 ${a} 牛，B 端 ${b} 牛，最大弯矩 ${moment} 牛米。`);
+      presets.forEach(button => button.setAttribute("aria-pressed", String(x === Number(button.dataset.x))));
+    }
+
+    range.addEventListener("input", solveBeam);
+    presets.forEach(button => button.addEventListener("click", () => {
+      range.value = button.dataset.x;
+      solveBeam();
+    }));
+    solveBeam();
+    demo.querySelectorAll("[hidden]").forEach(element => { element.hidden = false; });
   }
 
   const dialog = document.getElementById("photo-dialog");

@@ -20,8 +20,8 @@
   <meta property="og:url" content="https://danshiduzhi.github.io/">
   <meta property="og:image" content="https://danshiduzhi.github.io/assets/images/huaikathon-work.webp">
   <meta property="og:image:alt" content="旦史独支在怀客松现场操作电脑">
-  <link rel="stylesheet" href="styles.css?v=4085d1a2d6">
-  <script src="script.js?v=ef262cc067" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4d9eb1628b">
+  <script src="script.js?v=633e487f04" defer></script>
 </head>
 <body>
   <svg hidden aria-hidden="true"><symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="expand" viewBox="0 0 24 24"><path d="m15 15 6 6m0-5v5h-5M9 9 3 3m0 5V3h5M9 15l-6 6m0-5v5h5m7-12 6-6m-5 0h5v5"/></symbol><symbol id="box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v9l9 5 9-5V8ZM3 8l9 5 9-5m-9 5v9M7.5 5.5l9 5"/></symbol><symbol id="cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></symbol><symbol id="workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4M17 13V9a2 2 0 0 0-2-2h-4"/></symbol><symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol></svg>
@@ -63,7 +63,7 @@
           <div class="belief-goal">
             <p class="kicker">我的目标</p>
             <h3>为人类走向宇宙。</h3>
-            <p>我想用机械设计、3D 打印和 AI 缩短从图纸到样机的时间，让更多人有机会亲手验证自己的航天创意。</p>
+            <p>我想让更多人能亲手验证自己的航天创意。我的第一步，是缩短从图纸到样机的时间。我先在三维模型里检查零件的配合，让 AI 帮我比较计算结果，再把零件打印出来试装。</p>
             <figure class="goal-photo">
 <img src="assets/images/falcon9-crew7.webp" srcset="assets/images/falcon9-crew7-720.webp 720w, assets/images/falcon9-crew7.webp 1280w" sizes="(max-width: 640px) 94vw, 36vw" width="1280" height="761" loading="lazy" decoding="async" alt="SpaceX 猎鹰 9 号在夜空中升空，火光照亮发射台和烟雾">
 <figcaption>SpaceX 猎鹰 9 号 · Crew-7 <span aria-hidden="true">/</span> <a href="https://www.nasa.gov/image-detail/amf-nhq202308260025/">NASA / Joel Kowsky</a></figcaption>
@@ -82,7 +82,14 @@
 
     <section id="projects" class="section projects-section" aria-labelledby="projects-title">
       <div class="container work-index">
-        <h2 id="projects-title">我的作品</h2>
+        <div class="work-heading">
+          <h2 id="projects-title">我的作品</h2>
+          <nav class="work-shortcuts" aria-label="作品直达">
+            <a href="#tim-project">OCP 展品</a>
+            <a href="#beam-demo">简支梁演示</a>
+            <a href="#github-projects">GitHub 项目</a>
+          </nav>
+        </div>
         <nav class="work-links" aria-label="作品方向"><a href="#printhead"><strong>3D 打印</strong><span>变径打印头与自制设备</span></a><a href="#aerospace"><strong>火箭实验</strong><span>建模、飞行与复盘</span></a><a href="#mechanical"><strong>机械设计</strong><span>装配、仿真与可穿戴原型</span></a><a href="#engineering-ai"><strong>AI 与软件</strong><span>工程工具、教学与自动化</span></a></nav>
       </div>
       <article id="printhead" class="prototype" aria-labelledby="printhead-title" data-project>
@@ -147,18 +154,23 @@
           <div class="feature-copy">
             <p class="kicker">开源硬件 / 独立搭建</p>
             <h3 id="printer-title">从零件组装一台 3D 打印机</h3>
-            <p>我按开源方案采购零件，组装机架，把电机和驱动接到 MKS TinyBee 控制板，再配置 Marlin 固件。调平平台后，我用第一个测试件检查机械、电路和程序能不能配合工作。</p>
-            <p>这台自装机跑起来后，我根据测试件的表现调整过它原有的打印头。我的第二台打印机是拓竹 A1，用自己攒的钱买的。</p>
+            <p>我自己选购零件、装好机架，把电机和驱动接到 MKS TinyBee 控制板，再配置 Marlin 固件。调平打印平台后，第一个测试件就能告诉我不少事情。</p>
+            <p>我先看第一层铺得匀不匀，再看边角有没有翘起。遇到需要配合的零件，还得考虑材料收缩，给装配留出间隙。我还根据试打结果调整过这台机器原有的打印头。</p>
+            <p>后来，我用攒下的钱买了第二台打印机，拓竹 A1。</p>
             <div class="case-links"><a href="#tim-project">看客户展品</a><a href="#heritage">看非遗打样</a></div>
           </div>
         </article>
         <article id="tim-project" class="feature case-tim" aria-labelledby="tim-title" data-project>
           <div class="feature-media tim-gallery" data-photo-group><figure class="photo hero-project-photo">
-          <a href="assets/images/tim-ocp-exhibition.webp" data-photo aria-label="放大照片：美国 OCP 展会展台，前排陈列着红色 TIM 放大模型">
+          <a id="ocp-photo" href="assets/images/tim-ocp-exhibition.webp" data-photo aria-label="放大照片：美国 OCP 展会展台，前排陈列着红色 TIM 放大模型">
             <img src="assets/images/tim-ocp-exhibition.webp" width="1280" height="720" alt="美国 OCP 展会展台，前排陈列着红色 TIM 放大模型" loading="lazy" decoding="async">
             <span class="photo-enlarge" aria-hidden="true"><svg aria-hidden="true"><use href="#expand"></use></svg><span>放大</span></span>
           </a>
-          <figcaption>客户返图 · 美国 OCP 展会，前排红色展品由我建模和打印</figcaption>
+          <button type="button" class="button button-quiet find-model" aria-controls="ocp-photo" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
+            <span>定位我的展品</span><span>查看全景</span>
+          </button>
+          <figcaption>客户返图 · 美国 OCP 展会前排的红色 TIM 模型</figcaption>
         </figure><figure class="photo detail-photo">
           <a href="assets/images/tim-model-detail.webp" data-photo aria-label="放大照片：红色 TIM 放大展示模型与白色底座的近照">
             <img src="assets/images/tim-model-detail.webp" width="420" height="340" alt="红色 TIM 放大展示模型与白色底座的近照" loading="lazy" decoding="async">
@@ -168,9 +180,9 @@
         </figure></div>
           <div class="feature-copy">
             <p class="kicker">客户委托 / TIM 展示模型</p>
-            <h3 id="tim-title">我做的模型，到了美国 OCP 展会</h3>
+            <h3 id="tim-title">我做的模型，<span>到了美国 OCP 展会</span></h3>
             <p>热界面材料（TIM）夹在芯片与散热部件之间。装好设备以后，观众很难直接看到这一层。客户需要一件站在展台前就能指着讲解的实物。</p>
-            <p>我独立完成三维建模、打样和打印，把原本藏在设备内部的材料做成了放大的红色模型。客户把它带到了美国 OCP 展会。放大现场照片，就能在展台前排找到它。</p>
+            <p>我独立完成建模、打样和打印，把这一层材料放大，做成了红色展示模型。客户把它带到了美国 OCP 展会。现场照片里，前排白色底座上的那件红色展品就是我的作品。</p>
           </div>
         </article>
       </div>
@@ -191,9 +203,9 @@
         </div>
         <div class="container heritage-detail">
           <div class="feature-copy">
-            <h4>把纹样做成立体样本，拿在手里比一比。</h4>
-            <p>我和家人一起做泸沽湖摩梭文创。传统造型与手艺来自当地合作者，我负责三维设计和打印。先了解器物的用途，再把参考资料做成立体样本，大家可以直接指出比例和细节要怎么改。</p>
-            <p>2026 年 12 月，我为三件新模型完成了切片。它们还需要试打，才能看清哪些细节在缩小后能保留下来。</p>
+            <h4>缩小以后，哪些细节还能留下来？</h4>
+            <p>我和家人一起做泸沽湖摩梭文创。当地传承人讲器物的用途和传统做法，我根据参考资料建模、打印。拿着样本，大家可以对照原物看比例，直接指给我看哪里要改。</p>
+            <p>2026 年 12 月，我又为三件新模型做了切片。切片预览能看出打印路径，缩小后的纹样摸起来是否清楚，还得等第一件打出来。</p>
           </div>
           <figure class="photo heritage-field">
           <a href="assets/images/heritage-field.webp" data-photo aria-label="放大照片：身穿彩色纹样服饰的人走在树下">
@@ -211,12 +223,12 @@
             <h3 id="terrain-title">把家乡缩到一张打印板上。</h3>
           </div>
           <div>
-            <p>我用 Copernicus DEM 高程数据和 ESA WorldCover 地表覆盖数据，为格姆女神山和泸沽湖各做了原比例版和单色打印版。单色版把湖面下移 0.36 毫米，让岸线在没有颜色的情况下也能显出来。</p>
-            <p>四版都完成了网格检查和切片。全湖模型上，里格半岛最窄的连接处只剩约 0.48 毫米。第一件打出来，我会先看它还连不连得上。</p>
+            <p>我用 Copernicus DEM 还原地势，用 ESA WorldCover 识别水面，给格姆女神山和泸沽湖各做了原比例版和单色打印版。为了让人一眼看清单色版的湖岸，我把湖面下移了 0.36&nbsp;毫米。这道高差只标出岸线，模型没有包含湖底测深数据。</p>
+            <p>四版都完成了网格检查和切片。全湖版的切片预览里，里格半岛最窄的连接处只有约 0.48&nbsp;毫米。等首件打出来，我会先看这段细窄的陆地有没有断开。</p>
           </div>
           <dl class="map-scale">
-            <div><dt>格姆女神山</dt><dd>1∶25,000</dd></div>
-            <div><dt>泸沽湖</dt><dd>1∶60,000</dd></div>
+            <div><dt>格姆女神山</dt><dd>1∶25,000<small>图上 1 厘米约合实地 250 米</small></dd></div>
+            <div><dt>泸沽湖</dt><dd>1∶60,000<small>图上 1 厘米约合实地 600 米</small></dd></div>
           </dl>
         </article>
       </div>
@@ -244,7 +256,8 @@
           </dl>
           <div class="feature-copy">
             <h4>一年后，我还能读懂自己的实验记录吗？</h4>
-            <p>复盘一次飞行时，我会对着三维模型回看现场录像，把原先的预想、画面里能确认的事实和仍需验证的判断分别写下来。</p>
+            <p>复盘时，我把三维模型、现场录像和笔记放在一起看。先写下当时的预想，再找出画面里第一次出现差异的时刻。录像能回答“发生了什么”。至于“为什么”，我会单独记下来，留给下一次验证。</p>
+            <a class="text-link" href="#log-checker">看我写的日志校验工具 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -301,7 +314,7 @@
           <div>
             <p class="kicker">独立装配练习 / 齿轮运动示意</p>
             <h3 id="planetary-title">行星齿轮组的运动检查</h3>
-            <p>我在装配模型的运动过程中取了 25 个姿态，逐个检查零件是否重叠。这 25 个位置都没有发现重叠，两个取样点之间的运动还需要单独验证。</p>
+            <p>太阳轮在中心，行星轮一边自转，一边绕着它公转。只看静止的装配图，很容易漏掉转动中才会出现的碰撞。我按运动关系算出 25 个姿态，在装配模型里逐一检查，取样位置都没发现重叠。相邻姿态之间的运动还需要单独验证。</p>
           </div>
         </article>
         <article id="aries" class="engineering-case" aria-labelledby="aries-title" data-project>
@@ -350,27 +363,67 @@
             <section id="swbridge" aria-labelledby="swbridge-title">
               <p class="kicker">01 / SOLIDWORKS 2025</p>
               <h4 id="swbridge-title">SWBridge 本地控制台</h4>
-              <p>用一句话让 CAD 改模型之前，我想先看清它要动哪个文件、改什么。我基于开源的 SolidworksMCP 做了本地集成和桌面控制台，把当前文档、建模请求和待批准的修改分开显示。每次写入都可以逐项审核。</p>
+              <p>让 AI 改模型之前，我要先弄清它选了哪个文件、打算改哪里。我基于开源项目 SolidworksMCP 搭了本地控制台，把当前文档、建模请求和待审批的修改并排显示，写入前可以逐项审核。</p>
+              <p>遇到执行结果不明确的情况，我先刷新文档状态，核对上一步有没有生效，再决定要不要重试。</p>
             </section>
             <section id="gemma" aria-labelledby="gemma-title">
               <p class="kicker">02 / Gemma</p>
               <h4 id="gemma-title">Gemma 工程台 1.1</h4>
-              <p>同一根简支梁，改动截面尺寸，挠度会怎么变？我把材料查询、尺寸对比和报告导出放进同一个桌面程序。改一组尺寸，就能把两组工况的计算结果并排看。</p>
-              <p>我见过模型把单位和方向弄错。于是我让公式模块负责计算，让本地模型解释差异，给手工复算留下依据。</p>
+              <p>改了梁的截面尺寸，挠度会变多少？我把材料查询、尺寸对比和报告导出放进工程台。最多可以并排比较四组同类工况，再把图和公式一起导出成 PDF。</p>
+              <p>我见过模型弄错单位和方向，所以数值由公式计算，Gemma 负责解释前提和结果。下面用另一个算例试试移动载荷的影响。</p>
             </section>
           </div>
+          <figure class="beam-demo" id="beam-demo" data-project aria-labelledby="beam-title">
+            <figcaption>
+              <p class="kicker">Gemma 工程台 / 简支梁算例</p>
+              <h4 id="beam-title">力没变，弯矩怎么变了？</h4>
+              <p>一根 4&nbsp;米长的简支梁，承受 500&nbsp;N 的向下集中力。把力从距 A 端 1&nbsp;米处移到跨中，两端就各承担一半，最大弯矩却从 375 增至 500&nbsp;N·m。</p>
+              <p>用 A 端的支反力乘以它到载荷的距离，就能算出最大弯矩。支反力从 375&nbsp;N 降到 250&nbsp;N，距离却翻了一倍。</p>
+              <small>静力模型，忽略梁自重。网页用公式直接计算。</small>
+            </figcaption>
+            <div class="beam-board">
+              <div class="beam-toolbar">
+                <label for="load-x">距 A 端 <strong id="beam-x">1.0</strong> m</label>
+                <div class="beam-presets" hidden>
+                  <button type="button" data-x="1" aria-pressed="true">1 m</button>
+                  <button type="button" data-x="2" aria-pressed="false">跨中</button>
+                </div>
+              </div>
+              <div class="beam-drawing">
+                <div class="beam-line" aria-hidden="true">
+                  <span class="beam-load">500 N<svg viewBox="0 0 48 30"><path d="M24 1v25m-6-6 6 7 6-7"/><path class="beam-grip" d="m10 7-5 5 5 5M38 7l5 5-5 5"/></svg></span>
+                  <svg class="beam-support" viewBox="0 0 32 25"><path d="M16 1 5 17h22ZM2 21h28"/></svg>
+                  <svg class="beam-support" viewBox="0 0 32 25"><path d="M16 1 5 15h22ZM2 23h28"/><circle cx="11" cy="19" r="2"/><circle cx="21" cy="19" r="2"/></svg>
+                </div>
+                <input class="beam-range" type="range" id="load-x" min="0" max="4" step="0.1" value="1" aria-label="拖动 500 N 集中力，调整它与 A 端的距离" hidden>
+                <div class="beam-reactions">
+                  <span>A ↑ <b id="reaction-a">375</b> N</span><span>B ↑ <b id="reaction-b">125</b> N</span>
+                </div>
+                <svg class="moment-chart" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="moment-fill" x2="0" y2="1"><stop stop-color="#be9cff" stop-opacity=".52"/><stop offset="1" stop-color="#8654e8" stop-opacity=".06"/></linearGradient></defs>
+                  <path d="M0 82H400M200 2V82" stroke="#766693" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+                  <path id="moment-curve" d="M0 82L100 22L400 82" stroke="#c8aeff" fill="url(#moment-fill)" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <div class="beam-result">
+                <div><span>最大弯矩</span><span class="beam-hint" hidden>左右拖动粉色箭头</span></div>
+                <strong><span id="moment-max">375</span> <small>N·m</small></strong>
+              </div>
+            </div>
+          </figure>
         </article>
         <div class="education-pair">
           <article id="xiyan" class="feature-copy" aria-labelledby="xiyan-title" data-project>
             <p class="kicker">教师合作 / 化工学科大模型</p>
             <h3 id="xiyan-title">「析研」能算对浓度吗？</h3>
-            <p>我协助老师做化工学科大模型原型和本地演示。「析研」面向分析化学实验，围绕标准曲线、浓度反算和误差分析，做了 Qwen3-4B 的 QLoRA 微调试验。</p>
-            <p>用 8 道生成的题目抽测，微调前有 3 道数值吻合，微调后只有 1 道。样本很小，但足以提醒我，解释得流畅，数字也可能算错。涉及定量结果，我用计算模块复核。</p>
+            <p>我协助老师做「析研」化工学科模型原型和本地演示。我们想看它能否根据标准曲线反算浓度、解释实验误差。这次 Qwen3-4B 的 QLoRA 微调试验使用了 72 条训练指令，另留出 24 条。</p>
+            <p>在另一组 8 道生成题的抽测中，数值吻合的题目从微调前的 3 道降到了 1 道。八道题不足以判断整体表现，但有一点很清楚，哪怕解题过程读起来很顺，我也得用公式把结果再算一遍。</p>
           </article>
           <article id="classroom" class="classroom-note" aria-labelledby="lab-title" data-project>
             <p class="kicker">教学软件 / 课堂管理</p>
             <h3 id="lab-title">学科实验平台 · 化工大王</h3>
-            <p>学生拍照提取题目和公式，教师查看课堂统计、导出评分。我用测试数据在本地核对了师生登录、工具读取和 Excel 导出。公开文档里有 14 张界面截图，可以顺着课堂流程看。</p>
+            <p>学生拍照提取题目和公式，教师从另一端查看课堂统计、导出评分。为了检查两种角色看到的内容，我用临时数据在本地分别登录师生账号，核对工具读取和 Excel 导出。</p>
+            <p>我还核对了 21 组接口说明。沿着 14 张公开截图可以走完从学生读题到教师导出成绩的流程。</p>
             <a class="text-link" href="https://github.com/Danshiduzhi/lab-platform-docs/tree/main/docs/screenshots">查看 14 张课堂界面截图 <span aria-hidden="true">↗</span></a>
           </article>
         </div>
@@ -408,7 +461,7 @@
       <div class="container">
         <article id="log-checker" class="stand-note" aria-labelledby="log-checker-title" data-project>
           <h4 id="log-checker-title">Python 工具 · 实验日志校验</h4>
-          <p>我为「苍穹之上」整理了一套日志校验工具，用示例数据检查记录。软件迭代了 12 个版本，留下 118 项软件测试记录。</p>
+          <p>我用 Python 给「苍穹之上」写了实验日志校验工具。每次改动程序，我用示例数据检查它能不能按预期核对记录。工具迭代了 12 个版本，留下 118 项软件测试记录。</p>
         </article>
         <article id="visual-work" class="visual-work" aria-labelledby="visual-title" data-project>
           <h3 id="visual-title">三维演示与影像编排</h3>
@@ -432,12 +485,12 @@
             </article>
             <article class="repository-row">
               <div><h4>MiniMax H3 部署</h4><p class="repository-name">minimax-h3-8g-deploy</p></div>
-              <p class="repository-description">在 8 GB 显存的笔记本上运行视频模型，记录断点续传、权重校验和 ComfyUI 工作流。</p>
+              <p class="repository-description">在 8 GB 显存的笔记本上部署 MiniMax H3。我给下载脚本加上了断点续传、文件长度和哈希校验，并整理了 ComfyUI 工作流。</p>
               <a class="button button-quiet" href="https://github.com/Danshiduzhi/minimax-h3-8g-deploy" aria-label="查看仓库 · MiniMax H3 部署">查看仓库</a>
             </article>
             <article class="repository-row">
               <div><h4>彩虹贪吃蛇</h4><p class="repository-name">Snake001</p></div>
-              <p class="repository-description">我用 AI 辅助学习 Canvas 的早期作品。一个 HTML 文件支持键盘和触屏，后来我又修正了暂停、碰撞和重复重开时的问题。</p>
+              <p class="repository-description">我用 AI 辅助学 Canvas，把键盘和触屏操作写进一个 HTML 文件。修复暂停、碰撞和重开问题后，我在 5 种窗口尺寸下检查网页版，还连续做了 18 次重置与恢复测试。</p>
               <a class="button button-quiet" href="https://github.com/Danshiduzhi/Snake001" aria-label="查看仓库 · 彩虹贪吃蛇">查看仓库</a>
             </article>
           </div>
@@ -456,7 +509,7 @@
             <p class="kicker">Aries 团队 / OPC 赛道二等奖</p>
             <h3 id="event-title">2026 北京怀客松</h3>
             <p class="event-date"><time datetime="2026-11-16">2026 年 11 月 16 日</time> · 北京怀柔</p>
-            <p>我和 Aries 的队友带着智能导诊眼镜原型参赛，获得 OPC 赛道二等奖。我参与了眼镜夹挂结构建模、装配演示和路演材料制作。</p>
+            <p>我和 Aries 队友带着智能导诊眼镜原型参赛，团队获得 OPC 赛道二等奖。我参与外壳和夹挂件建模，制作装配分解图和路演材料，让评委能看清模块怎么固定在眼镜腿上。</p>
             <a class="button button-quiet" href="awards.html">打开荣誉与经历页</a>
           </div>
           <div data-photo-group><figure class="photo ">
