@@ -60,8 +60,9 @@
       else link.removeAttribute("aria-current");
     });
     const projectGroup = {
-      "tim-project": "printer-build", heritage: "printer-build",
-      aries: "mechanical", printhead: "mechanical", transcription: "wechat-tools", "github-projects": "wechat-tools"
+      "printer-story": "printhead", "printer-build": "printhead", "tim-project": "printhead", heritage: "printhead", terrain: "printhead",
+      "flight-records": "aerospace", planetary: "mechanical", aries: "mechanical", xiyan: "engineering-ai", classroom: "engineering-ai",
+      "wechat-tools": "engineering-ai", transcription: "engineering-ai", "log-checker": "engineering-ai", "github-projects": "engineering-ai"
     }[active?.id] || active?.id;
     projectLinks.forEach((link) => {
       if (projectGroup === link.hash.slice(1)) link.setAttribute("aria-current", "location");
@@ -156,7 +157,7 @@
           enter.unobserve(target);
         }
       }, { threshold: .18 });
-      document.querySelectorAll(".section-intro, .belief-statement, .belief-goal, .belief-story, .project-scene, .heritage-scene, .feature-copy, #aerospace, .awards-section-heading, .awards-profile-copy, .award-result, .repository-heading")
+      document.querySelectorAll(".section-intro, .belief-statement, .belief-goal, .belief-story, .project-scene, .heritage-scene, .feature-copy, .prototype-intro, .tools-title, .printhead-view, #aerospace, .awards-section-heading, .awards-profile-copy, .award-result, .repository-heading")
         .forEach((section) => enter.observe(section));
       reducedMotion.addEventListener("change", () => {
         if (reducedMotion.matches) {

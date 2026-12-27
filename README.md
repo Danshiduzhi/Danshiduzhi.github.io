@@ -2,9 +2,11 @@
 
 [中文主页](https://danshiduzhi.github.io/) · [English](https://danshiduzhi.github.io/en.html) · [项目索引](https://danshiduzhi.github.io/#github-projects) · [荣誉与经历](https://danshiduzhi.github.io/awards.html)
 
-我用 3D 打印制作实物原型，也做帮助人学习、处理资料的 AI 工具。这里记录我的机械设计、增材制造、航天实验和软件作品。
+我来自泸沽湖畔的一个山村。我想用 3D 打印和 AI 改变航天制造。我目前的研发重点是 [FDM 变径打印头](https://danshiduzhi.github.io/#printhead)。
 
-My bilingual portfolio covers 3D printing, mechanical prototypes, aerospace experiments and AI tools. The [project index](https://danshiduzhi.github.io/en.html#github-projects) links to code, screenshots and deployment notes.
+I’m David, from a mountain village by Lugu Lake. I want to reshape aerospace manufacturing with 3D printing and AI. I’m currently designing a [variable-diameter FDM print head](https://danshiduzhi.github.io/en.html#printhead).
+
+[自制打印机](https://danshiduzhi.github.io/#printer-build) · [客户展品](https://danshiduzhi.github.io/#tim-project) · [摩梭非遗](https://danshiduzhi.github.io/#heritage) · [家乡地形建模](https://danshiduzhi.github.io/#terrain) · [模型火箭](https://danshiduzhi.github.io/#aerospace) · [工程软件](https://danshiduzhi.github.io/#engineering-ai) · [教师合作与析研](https://danshiduzhi.github.io/#xiyan)
 
 ## 公开项目
 
