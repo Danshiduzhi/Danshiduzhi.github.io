@@ -27,12 +27,38 @@
   const header = document.querySelector(".site-header");
   const languageSections = [...document.querySelectorAll("main > section[id], [data-project], #huaikathon, #jihua-internship, #github-projects, #process, #faq")];
 
+  const chapters = document.querySelector(".chapter-bar");
+  const chapterIds = [...document.querySelectorAll(".chapter-bar .work-links a")].map(a => a.hash.slice(1));
+  const projects = document.getElementById("projects");
+  const projectGroups = new Map();
+  let group;
+  for (const section of languageSections) {
+    if (!projects?.contains(section)) continue;
+    if (chapterIds.includes(section.id)) group = section.id;
+    if (group) projectGroups.set(section, group);
+  }
+
+  function groupFor(section) {
+    return projectGroups.get(section) || section?.id;
+  }
+
   function visibleSection() {
-    const line = (header?.getBoundingClientRect().bottom || 0) + Math.min(96, window.innerHeight * .12);
-    return languageSections.reduce((active, section) => {
-      const { top, bottom } = section.getBoundingClientRect();
-      return top <= line && bottom > line ? section : active;
-    }, null);
+    const headerEnd = header?.getBoundingClientRect().bottom || 0;
+    const bar = chapters?.getBoundingClientRect();
+    const line = headerEnd + (bar && bar.top <= headerEnd + 1 && bar.bottom > headerEnd ? bar.height : 0) + Math.min(72, innerHeight * .1);
+    if (window.scrollY + innerHeight >= root.scrollHeight - 2) return document.getElementById("contact") || languageSections.at(-1);
+    let active;
+    let preceding;
+    for (const section of languageSections) {
+      const rect = section.getBoundingClientRect();
+      if (rect.top > line) continue;
+      if (rect.bottom > line) {
+        if (active?.id === location.hash.slice(1) && active.parentElement === section.parentElement) continue;
+        active = section;
+      }
+      if (projectGroups.has(section)) preceding = section;
+    }
+    return active === projects && preceding ? preceding : active;
   }
 
   const sectionLinks = [...document.querySelectorAll("[data-section-link]")].map((link) => ({
@@ -48,22 +74,18 @@
     readingFrame = 0;
     const range = root.scrollHeight - window.innerHeight;
     const progress = Math.max(0, Math.min(1, range > 0 ? window.scrollY / range : 0)).toFixed(4);
+    const active = visibleSection();
     if (progress !== previousProgress) {
       root.style.setProperty("--reading-progress", progress);
       previousProgress = progress;
     }
-    const active = visibleSection();
     if (active === previousSection) return;
     previousSection = active;
     sectionLinks.forEach(({ link, section }) => {
       if (active && section?.contains(active)) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-    const projectGroup = {
-      "printer-story": "printhead", "printer-build": "printhead", "tim-project": "printhead", heritage: "printhead", terrain: "printhead",
-      "flight-records": "aerospace", planetary: "mechanical", aries: "mechanical", "beam-demo": "engineering-ai", xiyan: "engineering-ai", classroom: "engineering-ai",
-      "wechat-tools": "engineering-ai", transcription: "engineering-ai", "log-checker": "engineering-ai", "github-projects": "engineering-ai"
-    }[active?.id] || active?.id;
+    const projectGroup = groupFor(active);
     projectLinks.forEach((link) => {
       if (projectGroup === link.hash.slice(1)) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -127,9 +149,11 @@
   languageLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
       const anchor = document.getElementById(location.hash.slice(1));
+      const current = visibleSection();
       const bounds = anchor?.getBoundingClientRect();
-      const section = bounds && bounds.top < innerHeight && bounds.bottom > (header?.offsetHeight || 0)
-        && !anchor.matches("main > section") ? anchor : visibleSection();
+      const anchored = bounds && current?.id !== "contact" && bounds.top < innerHeight && bounds.bottom > header.offsetHeight
+        && !anchor.matches("main > section");
+      const section = anchored && !(current && anchor.contains(current)) ? anchor : current;
       const hash = section && section.id !== "top" ? section.id : "";
       const destination = languageDestination(link, hash);
       link.href = destination.href;
@@ -198,6 +222,41 @@
     window.addEventListener("resize", () => {
       if (getComputedStyle(menuButton).display === "none") setMenu(false);
     }, { passive: true });
+  }
+
+  const directory = document.querySelector("#work-directory");
+  const browse = document.querySelector(".index-switch");
+  if (browse && typeof directory?.showModal === "function") {
+    const closeIndex = directory.querySelector("[data-index-close]");
+    const destinations = directory.querySelectorAll(".directory-grid a");
+    browse.hidden = false;
+    browse.addEventListener("click", () => {
+      const active = visibleSection();
+      destinations.forEach(link => {
+        if (link.hash.slice(1) === active?.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      directory.showModal();
+      closeIndex.focus({ preventScroll: true });
+      const here = directory.querySelector("[aria-current]") ||
+        directory.querySelector(`a[href="#${groupFor(active)}"]`);
+      directory.scrollTop = here ? here.offsetTop - directory.clientHeight * .45 : 0;
+    });
+    closeIndex.addEventListener("click", () => directory.close());
+    directory.addEventListener("click", event => {
+      if (event.target === directory) {
+        const { left, top, right, bottom } = directory.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) directory.close();
+      }
+      const link = event.target.closest("a");
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      directory.close();
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+    });
   }
 
   const chartSection = document.querySelector("[data-chart-script]");
